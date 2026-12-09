@@ -84,4 +84,4 @@ module.exports = {
     getAnti,
     getAllAntiDeleteSettings,
 };
-//SILVA PRIME TECH INC
+// Afzaal Khan (ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭)
