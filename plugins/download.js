@@ -3,10 +3,10 @@ const {
 } = require("../lib/functions");
 const {
   downloadTiktok
-} = require("@mrnima/tiktok-downloader");
+} = require("../lib/mrnima-compat");
 const {
   facebook
-} = require("@mrnima/facebook-downloader");
+} = require("../lib/mrnima-compat");
 const cheerio = require("cheerio");
 const {
   igdl
@@ -53,7 +53,7 @@ cmd({
     }
     _0x2a55b1.react('⬇️');
     let _0x3f9407 = await downloadTiktok(_0x11bfff);
-    let _0x4f6891 = "╭━━━〔 *⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠* 〕━━━┈⊷\n┃▸╭───────────\n┃▸┃๏ *TIKTOK DOWNLOADER*\n┃▸└───────────···๏\n╰────────────────┈⊷\n╭━━━❐━⪼\n┇๏ *Title* - " + _0x3f9407.result.title + " \n╰━━━❐━⪼\n╭━❮ *Download Video* ❯━┈⊷\n┃▸╭─────────────·๏\n┃▸┃๏ *1*     ┃  *SD Quality*\n┃▸┃๏ *2*     ┃  *HD Quality*\n┃▸└────────────┈⊷\n╰━━━━━━━━━━━━━━━⪼\n╭━❮ *Download Audio* ❯━┈⊷\n┃▸╭─────────────·๏\n┃▸┃๏ *3*     ┃  *Audio*\n┃▸└────────────┈⊷\n╰━━━━━━━━━━━━━━━⪼\n> *©⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠ ♡*";
+    let _0x4f6891 = "╭━━━〔 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭* 〕━━━┈⊷\n┃▸╭───────────\n┃▸┃๏ *TIKTOK DOWNLOADER*\n┃▸└───────────···๏\n╰────────────────┈⊷\n╭━━━❐━⪼\n┇๏ *Title* - " + _0x3f9407.result.title + " \n╰━━━❐━⪼\n╭━❮ *Download Video* ❯━┈⊷\n┃▸╭─────────────·๏\n┃▸┃๏ *1*     ┃  *SD Quality*\n┃▸┃๏ *2*     ┃  *HD Quality*\n┃▸└────────────┈⊷\n╰━━━━━━━━━━━━━━━⪼\n╭━❮ *Download Audio* ❯━┈⊷\n┃▸╭─────────────·๏\n┃▸┃๏ *3*     ┃  *Audio*\n┃▸└────────────┈⊷\n╰━━━━━━━━━━━━━━━⪼\n> *©ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 ♡*";
     const _0x29dff7 = await _0x17ba40.sendMessage(_0x2af3cb, {
       'image': {
         'url': _0x3f9407.result.image
@@ -88,7 +88,7 @@ cmd({
             'video': {
               'url': _0x27cf5f.dl_link.download_mp4_1
             },
-            'caption': "*©⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠*"
+            'caption': "*©ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*"
           }, {
             'quoted': _0x55381c
           });
@@ -98,7 +98,7 @@ cmd({
               'video': {
                 'url': _0x27cf5f.dl_link.download_mp4_2
               },
-              'caption': "*© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠*"
+              'caption': "*© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*"
             }, {
               'quoted': _0x55381c
             });
@@ -179,7 +179,7 @@ cmd({
       'image': {
         'url': _0x5b0a7a
       },
-      'caption': "╭━━━〔 *⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠* 〕━━━┈⊷\n┃▸╭───────────\n┃▸┃๏ *TWITTER DOWNLOADER*\n┃▸└───────────···๏\n╰────────────────┈⊷\n╭━❮ *Download Video* ❯━┈⊷\n┃▸╭─────────────·๏\n┃▸┃๏ *1.1*     ┃  *SD Quality*\n┃▸┃๏ *1.2*     ┃  *HD Quality*\n┃▸└────────────┈⊷\n╰━━━━━━━━━━━━━━━⪼\n╭━❮ *Download Audio* ❯━┈⊷\n┃▸╭─────────────·๏\n┃▸┃๏ *2.1*     ┃  *Audio*\n┃▸┃๏ *2.2*     ┃  *Document*\n┃▸┃๏ *2.3*     ┃  *Voice*\n┃▸└────────────┈⊷\n╰━━━━━━━━━━━━━━━⪼\n> *© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠ ♡*"
+      'caption': "╭━━━〔 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭* 〕━━━┈⊷\n┃▸╭───────────\n┃▸┃๏ *TWITTER DOWNLOADER*\n┃▸└───────────···๏\n╰────────────────┈⊷\n╭━❮ *Download Video* ❯━┈⊷\n┃▸╭─────────────·๏\n┃▸┃๏ *1.1*     ┃  *SD Quality*\n┃▸┃๏ *1.2*     ┃  *HD Quality*\n┃▸└────────────┈⊷\n╰━━━━━━━━━━━━━━━⪼\n╭━❮ *Download Audio* ❯━┈⊷\n┃▸╭─────────────·๏\n┃▸┃๏ *2.1*     ┃  *Audio*\n┃▸┃๏ *2.2*     ┃  *Document*\n┃▸┃๏ *2.3*     ┃  *Voice*\n┃▸└────────────┈⊷\n╰━━━━━━━━━━━━━━━⪼\n> *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 ♡*"
     }, {
       'quoted': _0x5e34ab
     });
@@ -204,7 +204,7 @@ cmd({
             'video': {
               'url': _0x10c016
             },
-            'caption': "*© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠*"
+            'caption': "*© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*"
           }, {
             'quoted': _0x4da097
           });
@@ -214,7 +214,7 @@ cmd({
               'video': {
                 'url': _0x51b7f4
               },
-              'caption': "*© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠*"
+              'caption': "*© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*"
             }, {
               'quoted': _0x4da097
             });
@@ -236,7 +236,7 @@ cmd({
                   },
                   'mimetype': "audio/mpeg",
                   'fileName': "THE-KHAN-AI/TWDL.mp3",
-                  'caption': "*© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠*"
+                  'caption': "*© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*"
                 }, {
                   'quoted': _0x4da097
                 });
@@ -306,7 +306,7 @@ cmd({
     const _0x10a817 = _0x2a62ec.result.fileName || "mediafire_download";
     const _0x259baa = _0x2a62ec.result.fileType || "application/octet-stream";
     _0x1d4064.react('⬆️');
-    let _0x4ad462 = "╭━━━〔 *⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠* 〕━━━┈⊷\n┃▸╭───────────\n┃▸┃๏ *MFIRE DOWNLOADER*\n┃▸└───────────···๏\n╰────────────────┈⊷\n╭━━━❐━⪼\n┇๏ *File Name* - " + _0x10a817 + " \n┇๏ *File Type* - " + _0x259baa + " \n╰━━━❐━⪼\n> *© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠ ♡*";
+    let _0x4ad462 = "╭━━━〔 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭* 〕━━━┈⊷\n┃▸╭───────────\n┃▸┃๏ *MFIRE DOWNLOADER*\n┃▸└───────────···๏\n╰────────────────┈⊷\n╭━━━❐━⪼\n┇๏ *File Name* - " + _0x10a817 + " \n┇๏ *File Type* - " + _0x259baa + " \n╰━━━❐━⪼\n> *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 ♡*";
     await _0xc60242.sendMessage(_0x3eb310, {
       'document': {
         'url': _0x338997
@@ -369,7 +369,7 @@ cmd({
           'url': _0x495822
         },
         'mimetype': 'video/mp4',
-        'caption': "> *© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠*"
+        'caption': "> *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*"
       }, {
         'quoted': _0x489a1e
       });
@@ -514,7 +514,7 @@ cmd({
       return _0x221664("*Please give me url !!*");
     }
     let _0x1c083d = await fetchJson('https://www.dark-yasiya-api.site/download/xvideo?url=' + _0x17784d);
-    const _0x40cfc2 = "\n   🔞 *⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠ XVIDEO DOWNLOADER* 🔞\n\n     \n• *Title* - " + _0x1c083d.result.title + "\n\n• *Views* - " + _0x1c083d.result.views + "\n\n• *Like* - " + _0x1c083d.result.like + "\n\n• *Deslike* - " + _0x1c083d.result.deslike + "\n\n• *Size* - " + _0x1c083d.result.size;
+    const _0x40cfc2 = "\n   🔞 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 XVIDEO DOWNLOADER* 🔞\n\n     \n• *Title* - " + _0x1c083d.result.title + "\n\n• *Views* - " + _0x1c083d.result.views + "\n\n• *Like* - " + _0x1c083d.result.like + "\n\n• *Deslike* - " + _0x1c083d.result.deslike + "\n\n• *Size* - " + _0x1c083d.result.size;
     await _0xf4b747.sendMessage(_0x2747f2, {
       'video': {
         'url': _0x1c083d.result.dl_link
@@ -722,7 +722,7 @@ cmd({
                   },
                   'mimetype': "video/mp4",
                   'fileName': "ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 | " + _0x5ad7ef.title + ".mp4",
-                  'caption': _0x5ad7ef.title + " | *© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠*"
+                  'caption': _0x5ad7ef.title + " | *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*"
                 }, {
                   'quoted': _0x50c272
                 });
@@ -784,7 +784,7 @@ cmd({
     let _0x59ba6b = '.' + _0xd2bf2d;
     let _0x5ba56e = _0x10c997.datalist.list[0x0].size / 0xf4240;
     let _0x24e318 = _0x5ba56e - _0x59ba6b;
-    let _0x5d8f45 = "╭━━━〔 *⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠* 〕━━━┈⊷\n┃▸╭───────────\n┃▸┃๏ *APK DOWNLOADER*\n┃▸└───────────···๏\n╰────────────────┈⊷\n╭━━━❐━⪼\n┇๏ *Name* - " + _0x10c997.datalist.list[0x0].name + " \n┇๏ *Size* - " + _0x24e318 + "MB \n┇๏ *Package* - " + _0x10c997.datalist.list[0x0]['package'] + " \n┇๏ *Updated On* - " + _0x10c997.datalist.list[0x0].updated + " \n┇๏ *Developer* - " + _0x10c997.datalist.list[0x0].developer.name + " \n╰━━━❐━⪼\n> *© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠ ♡*";
+    let _0x5d8f45 = "╭━━━〔 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭* 〕━━━┈⊷\n┃▸╭───────────\n┃▸┃๏ *APK DOWNLOADER*\n┃▸└───────────···๏\n╰────────────────┈⊷\n╭━━━❐━⪼\n┇๏ *Name* - " + _0x10c997.datalist.list[0x0].name + " \n┇๏ *Size* - " + _0x24e318 + "MB \n┇๏ *Package* - " + _0x10c997.datalist.list[0x0]['package'] + " \n┇๏ *Updated On* - " + _0x10c997.datalist.list[0x0].updated + " \n┇๏ *Developer* - " + _0x10c997.datalist.list[0x0].developer.name + " \n╰━━━❐━⪼\n> *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 ♡*";
     await _0x43d4c5.react('⬆');
     await _0x34e5dd.sendMessage(_0x23d582, {
       'document': {
@@ -804,7 +804,7 @@ cmd({
 });
 const {
   sinhalaSub
-} = require("mrnima-moviedl");
+} = require("../lib/mrnima-compat");
 cmd({
   'pattern': "sinhalasub",
   'alias': ['movie'],
@@ -903,7 +903,7 @@ cmd({
                       'mentionedJid': [],
                       'externalAdReply': {
                         'title': _0x5469b6.title,
-                        'body': "⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠",
+                        'body': "ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭",
                         'mediaType': 0x1,
                         'sourceUrl': _0xa22e01.link,
                         'thumbnailUrl': _0x5469b6.image
@@ -993,7 +993,7 @@ cmd({
         },
         'mimetype': _0x530ff0.data.result.mimetype,
         'fileName': _0x530ff0.data.result.fileName,
-        'caption': "*© ⎝⧹ 𝑺𝒊𝒍𝒗𝒂 𝑺𝒑𝒂𝒓𝒌 𝑴𝑫 ⧸⎠"
+        'caption': "*© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭"
       }, {
         'quoted': _0x13f4cd
       });
