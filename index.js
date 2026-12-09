@@ -1285,7 +1285,8 @@ async function connectToWA() {
                 const isGroup = rawFrom.endsWith('@g.us')
                 const botNumber2 = normalizeJid(conn.user?.id)
                 const botNumber = botNumber2.split('@')[0]
-                const from = (mek.key.fromMe && !isGroup && rawFrom.endsWith('@lid') && botNumber2) ? botNumber2 : rawFrom
+                const isOwnLid = Boolean(conn.user?.lid && sameJid(rawFrom, conn.user.lid));
+                const from = (mek.key.fromMe && !isGroup && isOwnLid && botNumber2) ? botNumber2 : rawFrom
                 if (m && m.chat !== from) m.chat = from
                 const sender = mek.key.fromMe ? botNumber2 : normalizeJid(mek.key.participant || rawFrom)
                 const senderNumber = sender.split('@')[0]
@@ -1439,7 +1440,7 @@ async function connectToWA() {
                         return await conn.sendMessage(from, { text: teks, contextInfo: globalContextInfo }, { quoted: mek });
                     } catch (e) {
                         console.log('reply fallback:', e.message);
-                        const fallbackTarget = (mek.key.fromMe && !isGroup && from.endsWith('@lid') && botNumber2) ? botNumber2 : from;
+                        const fallbackTarget = (mek.key.fromMe && !isGroup && conn.user?.lid && sameJid(from, conn.user.lid) && botNumber2) ? botNumber2 : from;
                         return await conn.sendMessage(fallbackTarget, { text: teks }, { quoted: mek }).catch(() => null);
                     }
                 }
