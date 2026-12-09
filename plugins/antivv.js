@@ -3,6 +3,16 @@ const { cmd } = require('../command');
 const { downloadContentFromMessage } = require('../lib/baileys');
 
 function extractRawQuoted(mek, m, quoted) {
+    const stanzaId =
+        m?.msg?.contextInfo?.stanzaId ||
+        mek?.message?.extendedTextMessage?.contextInfo?.stanzaId ||
+        null;
+
+    if (stanzaId && global.__viewOnceCache?.has(stanzaId)) {
+        const cached = global.__viewOnceCache.get(stanzaId);
+        if (cached?.vvInner) return cached.vvInner;
+    }
+
     let raw =
         m?.msg?.contextInfo?.quotedMessage ||
         mek?.message?.extendedTextMessage?.contextInfo?.quotedMessage ||
@@ -48,7 +58,6 @@ cmd({
 async (conn, mek, m, { from, quoted, reply }) => {
     try {
         const pushname = m.pushName || "there";
-        const sender = m.sender;
 
         const qMsg = extractRawQuoted(mek, m, quoted);
         if (!qMsg) {
@@ -65,6 +74,11 @@ async (conn, mek, m, { from, quoted, reply }) => {
 
         const mediaType = imgMsg ? "image" : vidMsg ? "video" : "audio";
         const mediaObj = imgMsg || vidMsg || audMsg;
+
+        if (!mediaObj.url && !mediaObj.directPath) {
+            return reply("❌ WhatsApp ne is view-once ka media link strip/expire kar diya hai (bot chalne ke baad aane wale naye view-once par `.vv` chalega).");
+        }
+
         const buffer = await downloadToBuffer(mediaObj, mediaType);
 
         if (!buffer || buffer.length === 0) {

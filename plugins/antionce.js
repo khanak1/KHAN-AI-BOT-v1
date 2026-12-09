@@ -2,6 +2,16 @@ const { cmd } = require("../command");
 const { downloadContentFromMessage } = require("../lib/baileys");
 
 function extractRawQuoted(mek, m, quoted) {
+  const stanzaId =
+    m?.msg?.contextInfo?.stanzaId ||
+    mek?.message?.extendedTextMessage?.contextInfo?.stanzaId ||
+    null;
+
+  if (stanzaId && global.__viewOnceCache?.has(stanzaId)) {
+    const cached = global.__viewOnceCache.get(stanzaId);
+    if (cached?.vvInner) return cached.vvInner;
+  }
+
   let raw =
     m?.msg?.contextInfo?.quotedMessage ||
     mek?.message?.extendedTextMessage?.contextInfo?.quotedMessage ||
@@ -63,6 +73,13 @@ cmd({
 
     const mediaType = imgMsg ? "image" : vidMsg ? "video" : "audio";
     const mediaObj = imgMsg || vidMsg || audMsg;
+
+    if (!mediaObj.url && !mediaObj.directPath) {
+      return await client.sendMessage(from, {
+        text: "❌ WhatsApp ne is view-once ka media link strip/expire kar diya hai (bot chalne ke baad aane wale naye view-once par `.vv2` chalega)."
+      }, { quoted: message });
+    }
+
     const buffer = await downloadToBuffer(mediaObj, mediaType);
 
     let messageContent = {};
