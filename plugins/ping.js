@@ -42,7 +42,7 @@ async (conn, mek, m, { from, reply }) => {
             }
         }
 
-        const msg = `╭━━〔 *⎈ Sɪʟᴠᴀ Ｓᴘᴀʀᴋ - Sʏsᴛᴇᴍ Rᴇᴘᴏʀᴛ* 〕━━┈⊷
+        const msg = `╭━━〔 *⎈ ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 - Sʏsᴛᴇᴍ Rᴇᴘᴏʀᴛ* 〕━━┈⊷
 ┃ ⚡ *Speed:* \`${ping}ms\`
 ┃ 🧠 *Uptime:* \`${uptime} mins\`
 ┃ 💾 *RAM:* \`${usedRAM}/${totalRAM} GB\`
@@ -86,7 +86,7 @@ async (conn, mek, m, { from, reply }) => {
         const temp = await conn.sendMessage(from, { text: "💫 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭... Please wait...*" });
         const ping = Date.now() - start;
 
-        const msg = `╭────❍ *𝐒𝐈𝐋𝐕𝐀 𝐒𝐏𝐀𝐑𝐊 𝐁𝐎𝐓*
+        const msg = `╭────❍ *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*
 │
 ├ ✦ 𝙎𝙥𝙚𝙚𝙙: *${ping}ms*
 ├ ✦ 𝙋𝙞𝙣𝙜 𝙏𝙚𝙨𝙩: ✅

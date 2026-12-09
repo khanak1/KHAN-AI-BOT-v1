@@ -11,7 +11,7 @@ cmd({
     filename: __filename,
 }, async (conn, mek, m, { from, reply }) => {
     try {
-        const repoUrl = 'https://github.com/SilvaTechB/silva-spark-md.git'; // GitHub repository URL
+        const repoUrl = 'https://github.com/khanak1/KHAN-AI-BOT-v1.git'; // GitHub repository URL
         const targetFolder = 'plugins'; // Local folder for the repo
 
         // Ensure the target folder exists

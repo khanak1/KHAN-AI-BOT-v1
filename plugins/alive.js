@@ -21,7 +21,7 @@ cmd({
     const up = runtime(process.uptime());
 
     const caption = `
-╭━━〔 ✦ 𝑺𝑰𝑳𝑽𝑨 𝑺𝑷𝑨𝑹𝑲 𝑴𝑫 ✦ 〕━━╮
+╭━━〔 ✦ ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 ✦ 〕━━╮
 ┃ ⚙️ *Bot Status Report* ⚙️
 ┃
 ┃ 🧬 *Version:* ${pkg.version}
