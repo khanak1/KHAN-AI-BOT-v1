@@ -10,7 +10,7 @@
   "stack": "heroku-24",
   "env": {
     "SESSION_ID": {
-      "description": "Put your session-id here (format: Silva~xxxxx).",
+      "description": "Put your session-id here (format: KHAN~xxxxx).",
       "required": true,
       "value": ""
     },

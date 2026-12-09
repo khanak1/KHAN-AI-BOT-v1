@@ -1,4 +1,4 @@
-# 📱 Silva Spark MD - Complete Command List
+# 📱 ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 - Complete Command List
 
 > **Note:** Default prefix is `.` - Change in config if needed
 
@@ -257,7 +257,7 @@
 
 ## 🆘 Need Help?
 
-- **Report Issues:** [GitHub Issues](https://github.com/SilvaTechB/silva-spark-md/issues)
+- **Report Issues:** [GitHub Issues](https://github.com/khanak1/KHAN-AI-BOT-v1/issues)
 - **Join Community:** [WhatsApp Channel](https://whatsapp.com/channel/0029VaAkETLLY6d8qhLmZt2v)
 - **Contact Owner:** Use `.owner` command
 
@@ -265,7 +265,7 @@
 
 <div align="center">
 
-**Made with 💜 by Silva Tech Inc**
+**Made with 💜 by Afzaal Khan**
 
 [Back to Main README](README.md)
 

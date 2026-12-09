@@ -1,12 +1,12 @@
 {
   "name": "the-khan-ai-bot",
   "version": "2.0.1",
-  "description": "ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 — Pro WhatsApp Multi-Device Bot by Afzaal Khan",
+  "description": "ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 — Advanced Multi-Device WhatsApp Bot by Afzaal Khan",
   "main": "index.js",
   "scripts": {
-    "start": "pm2 start index.js --deep-monitoring --attach --name silva-spark-md",
-    "stop": "pm2 stop silva-spark-md",
-    "restart": "pm2 restart silva-spark-md"
+    "start": "pm2 start index.js --deep-monitoring --attach --name khan-ai-bot",
+    "stop": "pm2 stop khan-ai-bot",
+    "restart": "pm2 restart khan-ai-bot"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "^6.7.16",
@@ -45,5 +45,6 @@
     "pdfkit": "^0.15.0",
     "body-parser": "^1.20.2",
     "@imgly/background-removal-node": "^1.4.5"
-  }
+  },
+  "author": "Afzaal Khan"
 }

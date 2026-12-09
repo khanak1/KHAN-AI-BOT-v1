@@ -1,4 +1,4 @@
-# ⚡ Quick Start Guide - Silva Spark MD
+# ⚡ Quick Start Guide - ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭
 
 > Get your bot running in 5 minutes!
 
@@ -17,9 +17,9 @@
 
 ### Step 1: Get Session ID
 
-1. Visit: https://silva-session-selector.vercel.app
+1. Visit: https://khan-ai-session-generator-1.onrender.com/
 2. Scan QR code with WhatsApp
-3. Copy your `SESSION_ID` (format: `Silva~xxxxx`)
+3. Copy your `SESSION_ID` (format: `KHAN~xxxxx`)
 
 ### Step 2: Deploy
 
@@ -28,7 +28,7 @@
 | Platform | Click to Deploy |
 |----------|----------------|
 | **Heroku** | [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://spark-fork.vercel.app) |
-| **Koyeb** | [![Deploy](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/services/deploy?type=git&repository=SilvaTechB/silva-spark-md&ports=3000) |
+| **Koyeb** | [![Deploy](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/services/deploy?type=git&repository=khanak1/KHAN-AI-BOT-v1&ports=3000) |
 | **Railway** | [![Deploy](https://railway.app/button.svg)](https://railway.app/new) |
 
 ### Step 3: Configure
@@ -49,8 +49,8 @@ Bot should be online in 2-3 minutes.
 
 ```bash
 # Clone the repository
-git clone https://github.com/SilvaTechB/silva-spark-md.git
-cd silva-spark-md
+git clone https://github.com/khanak1/KHAN-AI-BOT-v1.git
+cd khan-ai-bot
 
 # Install dependencies
 npm install
@@ -133,7 +133,7 @@ You should see the command list!
 
 ```env
 # Your Session (REQUIRED)
-SESSION_ID=Silva~your_session_here
+SESSION_ID=KHAN~your_session_here
 
 # Command Prefix (default: .)
 PREFIX=.
@@ -235,7 +235,7 @@ cat config.env | grep PREFIX
 cat config.env | grep MODE
 
 # Restart bot
-pm2 restart silva-spark-md
+pm2 restart khan-ai-bot
 ```
 
 ### ❌ Anti-link not working
@@ -266,7 +266,7 @@ heroku ps:type hobby
 ```bash
 # Use PM2
 npm install -g pm2
-pm2 start index.js --name silva-spark
+pm2 start index.js --name khan-ai-bot
 pm2 startup
 pm2 save
 ```
@@ -282,13 +282,13 @@ pm2 save
 pm2 status
 
 # View logs
-pm2 logs silva-spark-md
+pm2 logs khan-ai-bot
 
 # Restart
-pm2 restart silva-spark-md
+pm2 restart khan-ai-bot
 
 # Stop
-pm2 stop silva-spark-md
+pm2 stop khan-ai-bot
 ```
 
 ### Using Heroku
@@ -349,7 +349,7 @@ git pull origin main
 npm install
 
 # Restart bot
-pm2 restart silva-spark-md
+pm2 restart khan-ai-bot
 ```
 
 ### Heroku
@@ -381,9 +381,9 @@ git push heroku main
 
 ### Get Help
 
-- 🐛 [Report Bugs](https://github.com/SilvaTechB/silva-spark-md/issues)
-- 💡 [Request Features](https://github.com/SilvaTechB/silva-spark-md/discussions)
-- ⭐ [Star on GitHub](https://github.com/SilvaTechB/silva-spark-md)
+- 🐛 [Report Bugs](https://github.com/khanak1/KHAN-AI-BOT-v1/issues)
+- 💡 [Request Features](https://github.com/khanak1/KHAN-AI-BOT-v1/discussions)
+- ⭐ [Star on GitHub](https://github.com/khanak1/KHAN-AI-BOT-v1)
 
 ---
 
@@ -393,7 +393,7 @@ git push heroku main
 
 ```bash
 # Use PM2 for auto-restart
-pm2 start index.js --name silva-spark --max-memory-restart 500M
+pm2 start index.js --name khan-ai-bot --max-memory-restart 500M
 
 # Monitor resources
 pm2 monit
@@ -429,7 +429,7 @@ pm2 monit
 
 ```
 ┌─────────────────────────────────────┐
-│   SILVA SPARK MD - QUICK REFERENCE  │
+│   ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 - QUICK REFERENCE  │
 ├─────────────────────────────────────┤
 │                                     │
 │  Start: node index.js               │
@@ -437,7 +437,7 @@ pm2 monit
 │  Test: .alive                       │
 │                                     │
 │  Config: config.env                 │
-│  Logs: pm2 logs silva-spark-md      │
+│  Logs: pm2 logs khan-ai-bot      │
 │  Session: sessions/creds.json       │
 │                                     │
 │  Help: .menu                        │
@@ -456,14 +456,14 @@ pm2 monit
 
 ## 🎉 You're All Set!
 
-Your Silva Spark MD bot is ready to rock! 🚀
+Your ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 bot is ready to rock! 🚀
 
 **Need help?** Join our [WhatsApp Channel](https://whatsapp.com/channel/0029VaAkETLLY6d8qhLmZt2v)
 
-**Enjoying it?** Give us a ⭐ on [GitHub](https://github.com/SilvaTechB/silva-spark-md)
+**Enjoying it?** Give us a ⭐ on [GitHub](https://github.com/khanak1/KHAN-AI-BOT-v1)
 
 ---
 
-**Made with 💜 by Silva Tech Inc**
+**Made with 💜 by Afzaal Khan**
 
 </div>

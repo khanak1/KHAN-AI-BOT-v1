@@ -1,6 +1,6 @@
 # 📝 Changelog
 
-All notable changes to Silva Spark MD will be documented in this file.
+All notable changes to ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -252,7 +252,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Current Issues (v2.0.1)
 
-None reported. Please [report issues](https://github.com/SilvaTechB/silva-spark-md/issues) if you find any.
+None reported. Please [report issues](https://github.com/khanak1/KHAN-AI-BOT-v1/issues) if you find any.
 
 ### Fixed in This Release
 
@@ -311,8 +311,8 @@ None reported. Please [report issues](https://github.com/SilvaTechB/silva-spark-
 
 ## 📞 Support
 
-- **Bug Reports:** [GitHub Issues](https://github.com/SilvaTechB/silva-spark-md/issues)
-- **Feature Requests:** [GitHub Discussions](https://github.com/SilvaTechB/silva-spark-md/discussions)
+- **Bug Reports:** [GitHub Issues](https://github.com/khanak1/KHAN-AI-BOT-v1/issues)
+- **Feature Requests:** [GitHub Discussions](https://github.com/khanak1/KHAN-AI-BOT-v1/discussions)
 - **Community:** [WhatsApp Channel](https://whatsapp.com/channel/0029VaAkETLLY6d8qhLmZt2v)
 - **Updates:** Follow [@silva_african](https://x.com/silva_african) on Twitter
 
@@ -324,8 +324,8 @@ None reported. Please [report issues](https://github.com/SilvaTechB/silva-spark-
 
 ⭐ Star the repo to receive notifications about new releases
 
-[View All Releases](https://github.com/SilvaTechB/silva-spark-md/releases) | [Report Bug](https://github.com/SilvaTechB/silva-spark-md/issues) | [Request Feature](https://github.com/SilvaTechB/silva-spark-md/issues)
+[View All Releases](https://github.com/khanak1/KHAN-AI-BOT-v1/releases) | [Report Bug](https://github.com/khanak1/KHAN-AI-BOT-v1/issues) | [Request Feature](https://github.com/khanak1/KHAN-AI-BOT-v1/issues)
 
-**Made with 💜 by Silva Tech Inc**
+**Made with 💜 by Afzaal Khan**
 
 </div>

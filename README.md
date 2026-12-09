@@ -1,17 +1,17 @@
-
+![ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭](assets/banner.png)
 
 # ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭
 
 **Next-Generation WhatsApp Multi-Device Automation, Media Studio & Islamic Pro Bot**  
 Built & Maintained by **Afzaal Khan (`ᴹᴿ᭄ᴋʜᴀɴ`)**
 
-[Stars](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fkhanak1%2FKHAN-AI-BOT-v1%2Fstargazers)
-[Forks](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fkhanak1%2FKHAN-AI-BOT-v1%2Fnetwork%2Fmembers)
-[Repo Size](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fkhanak1%2FKHAN-AI-BOT-v1)
-[Node.js](https://www.google.com/search?q=https%3A%2F%2Fnodejs.org)
+[![Stars](https://img.shields.io/github/stars/khanak1/KHAN-AI-BOT-v1?style=for-the-badge&logo=github&color=e11d48&labelColor=0b0e17)](https://github.com/khanak1/KHAN-AI-BOT-v1/stargazers)
+[![Forks](https://img.shields.io/github/forks/khanak1/KHAN-AI-BOT-v1?style=for-the-badge&logo=github&color=38bdf8&labelColor=0b0e17)](https://github.com/khanak1/KHAN-AI-BOT-v1/network/members)
+[![Repo Size](https://img.shields.io/github/repo-size/khanak1/KHAN-AI-BOT-v1?style=for-the-badge&logo=github&color=10b981&labelColor=0b0e17)](https://github.com/khanak1/KHAN-AI-BOT-v1)
+[![Node.js](https://img.shields.io/badge/Node.js-18%2B-43853d?style=for-the-badge&logo=node.js&logoColor=white&labelColor=0b0e17)](https://nodejs.org)
 
-[Join WhatsApp Channel](https://www.google.com/search?q=https%3A%2F%2Fwhatsapp.com%2Fchannel%2F0029VaHJSUeC6Zvq89X23w2k)
-[Contact Owner](https://www.google.com/search?q=https%3A%2F%2Fwa.me%2F923556159234)
+[![Join WhatsApp Channel](https://img.shields.io/badge/Join_WhatsApp_Channel-The_w_Khan-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://whatsapp.com/channel/0029VaHJSUeC6Zvq89X23w2k)
+[![Contact Owner](https://img.shields.io/badge/Contact_Owner-Afzaal_Khan-e11d48?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/923556159234)
 
 ---
 
@@ -22,7 +22,7 @@ Choose either the **Primary Official Generator** (`KHAN~...` 8-Digit Pair Code &
 | Priority | Session Generator | Format | Link |
 | :--- | :--- | :---: | :--- |
 | **Primary (Recommended)** | **ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 Official Generator** | `KHAN~...` | [**Open Primary Session Generator →**](https://khan-ai-session-generator-1.onrender.com/) |
-| **Secondary (Backup)** | **Backup Session Generator** | `Silva~...` | [Open Secondary Session Generator →](https://www.google.com/search?q=https%3A%2F%2Fsilva-session-selector.vercel.app) |
+| **Secondary (Backup)** | **Backup Session Generator** | `Silva~...` | [**Open Secondary Session Generator →**](https://silva-session-selector.vercel.app) |
 
 > **Note:** Never share your `SESSION_ID` or `sessions/creds.json` with anyone.
 
@@ -32,7 +32,7 @@ Choose either the **Primary Official Generator** (`KHAN~...` 8-Digit Pair Code &
 
 ### Option A: Cloud Deployment (Render / Koyeb / Railway / Panel)
 
-1. **Fork or Clone** this repository: [khanak1/KHAN-AI-BOT-v1](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fkhanak1%2FKHAN-AI-BOT-v1)
+1. **Fork or Clone** this repository: [`khanak1/KHAN-AI-BOT-v1`](https://github.com/khanak1/KHAN-AI-BOT-v1)
 2. Set the required **Environment Variables** in your hosting dashboard:
    - `SESSION_ID` — Paste your `KHAN~...` (or `Silva~...`) session string
    - `OWNER_NUMBER` — `923556159234`
@@ -111,9 +111,9 @@ GROQ_API_KEY=
 
 ## 📢 Official Links & Support
 
-- **WhatsApp Channel:** [The'w Khan 🪽💜](https://www.google.com/search?q=https%3A%2F%2Fwhatsapp.com%2Fchannel%2F0029VaHJSUeC6Zvq89X23w2k)
-- **Owner WhatsApp:** [+92 355 6159234](https://www.google.com/search?q=https%3A%2F%2Fwa.me%2F923556159234)
-- **GitHub Repository:** [khanak1/KHAN-AI-BOT-v1](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fkhanak1%2FKHAN-AI-BOT-v1)
+- **WhatsApp Channel:** [The'w Khan 🪽💜](https://whatsapp.com/channel/0029VaHJSUeC6Zvq89X23w2k)
+- **Owner WhatsApp:** [+92 355 6159234](https://wa.me/923556159234)
+- **GitHub Repository:** [khanak1/KHAN-AI-BOT-v1](https://github.com/khanak1/KHAN-AI-BOT-v1)
 
 ---
 

@@ -1,8 +1,8 @@
-# 🤝 Contributing to Silva Spark MD
+# 🤝 Contributing to ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭
 
-First off, thank you for considering contributing to Silva Spark MD! 💜
+First off, thank you for considering contributing to ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭! 💜
 
-It's people like you that make Silva Spark MD such a great tool. We welcome contributions from everyone, whether you're fixing a typo or adding a major feature.
+It's people like you that make ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 such a great tool. We welcome contributions from everyone, whether you're fixing a typo or adding a major feature.
 
 ---
 
@@ -116,8 +116,8 @@ Want to fix a bug or add a feature? Great! Here's how:
 
 ```bash
 # 1. Fork and clone the repository
-git clone https://github.com/YOUR_USERNAME/silva-spark-md.git
-cd silva-spark-md
+git clone https://github.com/YOUR_USERNAME/khan-ai-bot.git
+cd khan-ai-bot
 
 # 2. Install dependencies
 npm install
@@ -136,7 +136,7 @@ node index.js
 ### Project Structure
 
 ```
-silva-spark-md/
+khan-ai-bot/
 ├── index.js              # Main bot file
 ├── config.js             # Configuration handler
 ├── command.js            # Command handler
@@ -477,14 +477,14 @@ async function processInput(input) {
 
 ### Resources
 
-- **Documentation:** Check our [Wiki](https://github.com/SilvaTechB/silva-spark-md/wiki)
+- **Documentation:** Check our [Wiki](https://github.com/khanak1/KHAN-AI-BOT-v1/wiki)
 - **Baileys Docs:** [WhiskeySockets/Baileys](https://github.com/WhiskeySockets/Baileys)
 - **Community:** [WhatsApp Channel](https://whatsapp.com/channel/0029VaAkETLLY6d8qhLmZt2v)
 
 ### Contact
 
-- **Issues:** [GitHub Issues](https://github.com/SilvaTechB/silva-spark-md/issues)
-- **Discussions:** [GitHub Discussions](https://github.com/SilvaTechB/silva-spark-md/discussions)
+- **Issues:** [GitHub Issues](https://github.com/khanak1/KHAN-AI-BOT-v1/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/khanak1/KHAN-AI-BOT-v1/discussions)
 - **Email:** Contact via GitHub profile
 
 ---

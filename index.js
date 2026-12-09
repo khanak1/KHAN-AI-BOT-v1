@@ -61,6 +61,19 @@ const path = require('path')
 const zlib = require('zlib')
 const prefix = String(config.PREFIX || '.')
 
+// Prevent Baileys internal async errors (e.g. sendRetryRequest bad-request 400) from crashing Node.js
+process.on('unhandledRejection', (reason) => {
+    const msg = reason?.message || String(reason || 'Unknown rejection');
+    if (msg.includes('bad-request') || msg.includes('Connection Closed') || msg.includes('Timed Out')) {
+        console.log('⚠️ Handled async rejection:', msg);
+        return;
+    }
+    console.error('⚠️ Unhandled Rejection:', reason?.stack || msg);
+});
+process.on('uncaughtException', (err) => {
+    console.error('⚠️ Uncaught Exception (kept alive):', err?.message || err);
+});
+
 const ownerNumber = String(config.OWNER_NUMBER || '')
     .split(',')
     .map(n => n.replace(/[^0-9]/g, '').trim())
@@ -944,18 +957,28 @@ async function connectToWA() {
             }
         });
 
-        conn.ev.on('messages.upsert', async (mek) => {
+        conn.ev.on('messages.upsert', async (upsert) => {
+            const upsertType = upsert?.type || 'unknown';
+            for (const rawMek of (upsert?.messages || [])) {
             try {
-                mek = mek.messages[0]
-                if (!mek?.message) return
-                for (let _uw = 0; _uw < 4 && mek.message; _uw++) {
+                let mek = rawMek;
+                if (!mek?.message) continue;
+                let _deviceDestJid = '';
+                for (let _uw = 0; _uw < 6 && mek.message; _uw++) {
                     const _t = getContentType(mek.message);
                     if (_t === 'ephemeralMessage' && mek.message.ephemeralMessage?.message) {
                         mek.message = mek.message.ephemeralMessage.message;
                     } else if (_t === 'deviceSentMessage' && mek.message.deviceSentMessage?.message) {
+                        if (!_deviceDestJid && mek.message.deviceSentMessage.destinationJid) {
+                            _deviceDestJid = mek.message.deviceSentMessage.destinationJid;
+                        }
                         mek.message = mek.message.deviceSentMessage.message;
                     } else if (_t === 'documentWithCaptionMessage' && mek.message.documentWithCaptionMessage?.message) {
                         mek.message = mek.message.documentWithCaptionMessage.message;
+                    } else if (_t === 'botInvokeMessage' && mek.message.botInvokeMessage?.message) {
+                        mek.message = mek.message.botInvokeMessage.message;
+                    } else if (_t === 'associatedChildMessage' && mek.message.associatedChildMessage?.message) {
+                        mek.message = mek.message.associatedChildMessage.message;
                     } else {
                         break;
                     }
@@ -1053,7 +1076,7 @@ async function connectToWA() {
                     }
                 }
 
-                if (isStatus) return;
+                if (isStatus) continue;
 
                 if (config.GHOST_MODE !== 'true' && (config.READ_MESSAGE === 'true' || (suiteStore.readSuite().autoBlue || []).includes(mek.key.remoteJid))) {
                     try {
@@ -1232,8 +1255,8 @@ async function connectToWA() {
 
                 const m = sms(conn, mek)
                 const type = getContentType(mek.message)
-                const from = mek.key.remoteJid
-                if (!from) return
+                const rawFrom = mek.key.remoteJid
+                if (!rawFrom) continue;
                 const quoted = type == 'extendedTextMessage' && mek.message.extendedTextMessage.contextInfo != null ? mek.message.extendedTextMessage.contextInfo.quotedMessage || [] : []
                 const extractInteractiveReply = (msgObj) => {
                     try {
@@ -1261,17 +1284,22 @@ async function connectToWA() {
                 const command = isCmd ? body.slice(prefix.length).trim().split(/\s+/).shift().toLowerCase() : ''
                 const args = body.trim().split(/ +/).slice(1)
                 const q = args.join(' ')
-                const isGroup = from.endsWith('@g.us')
+                const isGroup = rawFrom.endsWith('@g.us')
                 const botNumber2 = normalizeJid(conn.user?.id)
                 const botNumber = botNumber2.split('@')[0]
-                const sender = mek.key.fromMe ? botNumber2 : normalizeJid(mek.key.participant || from)
+                const from = (mek.key.fromMe && !isGroup && rawFrom.endsWith('@lid') && botNumber2) ? botNumber2 : rawFrom
+                if (m && m.chat !== from) m.chat = from
+                const sender = mek.key.fromMe ? botNumber2 : normalizeJid(mek.key.participant || rawFrom)
                 const senderNumber = sender.split('@')[0]
                 const pushname = mek.pushName || 'Sin Nombre'
                 if (body && mek.key?.id && !mek.key.fromMe) {
                     cacheMessageText(mek.key.id, { text: body, from, sender, pushName: pushname });
                 }
-                const isMe = mek.key.fromMe || sameJid(sender, botNumber2)
+                const isMe = mek.key.fromMe || sameJid(sender, botNumber2) || (conn.user?.lid && sameJid(from, conn.user.lid))
                 const isOwner = ownerNumber.includes(senderNumber) || isMe || heavyStore.isSudo(senderNumber)
+                if (mek.key.fromMe && type && type !== 'protocolMessage' && type !== 'senderKeyDistributionMessage') {
+                    console.log(`[SELF-MSG] upsert=${upsertType} chat=${from} type=${type} isCmd=${isCmd} body=${JSON.stringify((body || '').slice(0, 40))}`);
+                }
 
                 // AFK Auto-Off & Auto-Responder + Smart Presence
                 try {
@@ -1408,8 +1436,14 @@ async function connectToWA() {
                 const isBotAdmins = isGroup ? groupAdmins.some(admin => sameJid(admin, botNumber2)) : false
                 const isAdmins = isGroup ? groupAdmins.some(admin => sameJid(admin, sender)) : false
                 const isReact = Boolean(m?.message?.reactionMessage)
-                const reply = (teks) => {
-                    return conn.sendMessage(from, { text: teks, contextInfo: globalContextInfo }, { quoted: mek })
+                const reply = async (teks) => {
+                    try {
+                        return await conn.sendMessage(from, { text: teks, contextInfo: globalContextInfo }, { quoted: mek });
+                    } catch (e) {
+                        console.log('reply fallback:', e.message);
+                        const fallbackTarget = (mek.key.fromMe && !isGroup && from.endsWith('@lid') && botNumber2) ? botNumber2 : from;
+                        return await conn.sendMessage(fallbackTarget, { text: teks }, { quoted: mek }).catch(() => null);
+                    }
                 }
 
                 //===================================================
@@ -1962,15 +1996,15 @@ async function connectToWA() {
                             if (ownerTarget) {
                                 await conn.sendMessage(ownerTarget, { text: `🛡️ *Anti-Spam DM:* +${senderNumber} ko inbox flood karne par auto-block kar diya gaya.` }).catch(() => {});
                             }
-                            return;
+                            continue;
                         }
                     } catch (_) {}
                 }
 
                 //==========WORKTYPE============
-                if (!isOwner && config.MODE === "private") return
-                if (!isOwner && isGroup && config.MODE === "inbox") return
-                if (!isOwner && !isGroup && config.MODE === "groups") return
+                if (!isOwner && config.MODE === "private") continue
+                if (!isOwner && isGroup && config.MODE === "inbox") continue
+                if (!isOwner && !isGroup && config.MODE === "groups") continue
 
                 const events = require('./command')
                 const cmdName = isCmd ? body.trim().slice(prefix.length).trim().split(/\s+/)[0].toLowerCase() : false;
@@ -1978,11 +2012,11 @@ async function connectToWA() {
                     const cmd = events.commands.find((cmd) => cmd.pattern === (cmdName)) || events.commands.find((cmd) => cmd.alias && cmd.alias.includes(cmdName))
                     if (cmd) {
                         if (!isOwner && heavyStore.isCmdBanned(senderNumber)) {
-                            return;
+                            continue;
                         }
                         if (!isOwner && heavyStore.isCmdDisabled(cmdName)) {
                             await reply(`🔴 Command *\`.${cmdName}\`* abhi Owner ne temporary band ki hui hai.`);
-                            return;
+                            continue;
                         }
                         // Fast Anti-Ban Rate Limit (Owner = 0ms delay, Others = CMD_COOLDOWN_MS default 1200ms)
                         if (!isOwner) {
@@ -1990,7 +2024,7 @@ async function connectToWA() {
                             const nowCd = Date.now();
                             const lastCmd = cmdCooldownMap.get(sender) || 0;
                             if (cdMs > 0 && (nowCd - lastCmd) < cdMs) {
-                                return;
+                                continue;
                             }
                             cmdCooldownMap.set(sender, nowCd);
                         }
@@ -2032,6 +2066,7 @@ async function connectToWA() {
                 }
             } catch (e) {
                 console.log('Messages.upsert error:', e.message);
+            }
             }
         })
 
