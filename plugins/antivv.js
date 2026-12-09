@@ -1,11 +1,46 @@
 const config = require('../config');
 const { cmd } = require('../command');
-const { downloadMediaMessage } = require('../lib/baileys');
+const { downloadContentFromMessage } = require('../lib/baileys');
+
+function extractRawQuoted(mek, m, quoted) {
+    let raw =
+        m?.msg?.contextInfo?.quotedMessage ||
+        mek?.message?.extendedTextMessage?.contextInfo?.quotedMessage ||
+        mek?.message?.conversation?.contextInfo?.quotedMessage ||
+        quoted?.message ||
+        null;
+
+    if (!raw && quoted) {
+        if (quoted.imageMessage || quoted.videoMessage || quoted.audioMessage) {
+            raw = quoted;
+        } else if (quoted.mimetype && quoted.url) {
+            if (quoted.mimetype.startsWith('image/')) raw = { imageMessage: quoted };
+            else if (quoted.mimetype.startsWith('video/')) raw = { videoMessage: quoted };
+            else if (quoted.mimetype.startsWith('audio/')) raw = { audioMessage: quoted };
+        }
+    }
+
+    if (raw?.ephemeralMessage?.message) raw = raw.ephemeralMessage.message;
+    if (raw?.viewOnceMessage?.message) raw = raw.viewOnceMessage.message;
+    if (raw?.viewOnceMessageV2?.message) raw = raw.viewOnceMessageV2.message;
+    if (raw?.viewOnceMessageV2Extension?.message) raw = raw.viewOnceMessageV2Extension.message;
+
+    return raw;
+}
+
+async function downloadToBuffer(mediaObj, type) {
+    const stream = await downloadContentFromMessage(mediaObj, type);
+    const chunks = [];
+    for await (const chunk of stream) {
+        chunks.push(chunk);
+    }
+    return Buffer.concat(chunks);
+}
 
 cmd({
     pattern: "vv",
     alias: ["viewonce"],
-    desc: "Unlock view-once image or video",
+    desc: "Unlock view-once image, video, or audio",
     category: "extra",
     react: "👁️",
     filename: __filename
@@ -15,76 +50,40 @@ async (conn, mek, m, { from, quoted, reply }) => {
         const pushname = m.pushName || "there";
         const sender = m.sender;
 
-        if (!quoted) {
-            return reply("❌ Reply to a *view-once image or video*.");
+        const qMsg = extractRawQuoted(mek, m, quoted);
+        if (!qMsg) {
+            return reply("❌ Reply to a *view-once image, video, or voice note*.");
         }
 
-        let qMsg = quoted.message;
+        const imgMsg = qMsg.imageMessage;
+        const vidMsg = qMsg.videoMessage;
+        const audMsg = qMsg.audioMessage;
 
-        // 🔥 Properly unwrap view-once containers
-        if (qMsg?.viewOnceMessage) {
-            qMsg = qMsg.viewOnceMessage.message;
-        } else if (qMsg?.viewOnceMessageV2) {
-            qMsg = qMsg.viewOnceMessageV2.message;
-        } else if (qMsg?.viewOnceMessageV2Extension) {
-            qMsg = qMsg.viewOnceMessageV2Extension.message;
+        if (!imgMsg && !vidMsg && !audMsg) {
+            return reply("❌ That message is not a view-once image, video, or audio.");
         }
 
-        const isImage = qMsg?.imageMessage;
-        const isVideo = qMsg?.videoMessage;
+        const mediaType = imgMsg ? "image" : vidMsg ? "video" : "audio";
+        const mediaObj = imgMsg || vidMsg || audMsg;
+        const buffer = await downloadToBuffer(mediaObj, mediaType);
 
-        if (!isImage && !isVideo) {
-            return reply("❌ That message is not a view-once image or video.");
+        if (!buffer || buffer.length === 0) {
+            return reply("❌ Failed to download view-once media (empty buffer).");
         }
 
-        const mediaType = isImage ? "image" : "video";
-
-        // 🧠 Build quoted key correctly
-        const quotedKey = {
-            remoteJid: from,
-            id: quoted.key.id,
-            participant: quoted.key.participant || sender
-        };
-
-        const buffer = await downloadMediaMessage(
-            {
-                key: quotedKey,
-                message: qMsg
-            },
-            "buffer",
-            {},
-            { logger: console }
-        );
-
-        const caption = `✨ *VIEW-ONCE UNLOCKED*
-👤 Requested by: ${pushname}
-⚡ ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭`;
+        const origCaption = mediaObj.caption ? `\n📝 ${mediaObj.caption}` : "";
+        const caption = `✨ *VIEW-ONCE UNLOCKED*\n👤 Requested by: ${pushname}${origCaption}\n⚡ ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭`;
 
         const mediaMsg =
             mediaType === "image"
                 ? { image: buffer, caption }
-                : { video: buffer, caption };
+                : mediaType === "video"
+                    ? { video: buffer, caption }
+                    : { audio: buffer, mimetype: mediaObj.mimetype || "audio/mp4", ptt: Boolean(mediaObj.ptt) };
 
-        await conn.sendMessage(
-            from,
-            {
-                ...mediaMsg,
-                contextInfo: {
-                    mentionedJid: [sender],
-                    forwardingScore: 888,
-                    isForwarded: true,
-                    forwardedNewsletterMessageInfo: {
-                        newsletterJid: require('../config').CHANNEL_JID,
-                        newsletterName: require('../config').CHANNEL_NAME,
-                        serverMessageId: Math.floor(Math.random() * 1000)
-                    }
-                }
-            },
-            { quoted: mek }
-        );
-
+        await conn.sendMessage(from, mediaMsg, { quoted: mek });
     } catch (error) {
-        console.error(error);
+        console.error("VV Error:", error);
         reply(`❌ View-once error:\n${error.message}`);
     }
 });

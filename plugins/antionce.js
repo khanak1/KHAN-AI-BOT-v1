@@ -1,60 +1,94 @@
 const { cmd } = require("../command");
+const { downloadContentFromMessage } = require("../lib/baileys");
+
+function extractRawQuoted(mek, m, quoted) {
+  let raw =
+    m?.msg?.contextInfo?.quotedMessage ||
+    mek?.message?.extendedTextMessage?.contextInfo?.quotedMessage ||
+    quoted?.message ||
+    null;
+
+  if (!raw && quoted) {
+    if (quoted.imageMessage || quoted.videoMessage || quoted.audioMessage) {
+      raw = quoted;
+    } else if (quoted.mimetype && quoted.url) {
+      if (quoted.mimetype.startsWith("image/")) raw = { imageMessage: quoted };
+      else if (quoted.mimetype.startsWith("video/")) raw = { videoMessage: quoted };
+      else if (quoted.mimetype.startsWith("audio/")) raw = { audioMessage: quoted };
+    }
+  }
+
+  if (raw?.ephemeralMessage?.message) raw = raw.ephemeralMessage.message;
+  if (raw?.viewOnceMessage?.message) raw = raw.viewOnceMessage.message;
+  if (raw?.viewOnceMessageV2?.message) raw = raw.viewOnceMessageV2.message;
+  if (raw?.viewOnceMessageV2Extension?.message) raw = raw.viewOnceMessageV2Extension.message;
+  return raw;
+}
+
+async function downloadToBuffer(mediaObj, type) {
+  const stream = await downloadContentFromMessage(mediaObj, type);
+  const chunks = [];
+  for await (const chunk of stream) {
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks);
+}
 
 cmd({
   pattern: "vv2",
   alias: ["wah", "ohh", "oho", "🙂", "nice", "ok"],
-  desc: "Owner Only - retrieve quoted message back to user",
+  desc: "Owner Only - retrieve quoted view-once message to your DM",
   category: "owner",
   filename: __filename
 }, async (client, message, match, { from, isCreator }) => {
   try {
-    if (!isCreator) {
-      return; // Simply return without any response if not owner
-    }
+    if (!isCreator) return;
 
-    if (!match.quoted) {
+    const qMsg = extractRawQuoted(message, match, match?.quoted);
+    if (!qMsg) {
       return await client.sendMessage(from, {
         text: "*🍁 Please reply to a view once message!*"
       }, { quoted: message });
     }
 
-    const buffer = await match.quoted.download();
-    const mtype = match.quoted.mtype;
-    const options = { quoted: message };
+    const imgMsg = qMsg.imageMessage;
+    const vidMsg = qMsg.videoMessage;
+    const audMsg = qMsg.audioMessage;
 
-    let messageContent = {};
-    switch (mtype) {
-      case "imageMessage":
-        messageContent = {
-          image: buffer,
-          caption: match.quoted.text || '',
-          mimetype: match.quoted.mimetype || "image/jpeg"
-        };
-        break;
-      case "videoMessage":
-        messageContent = {
-          video: buffer,
-          caption: match.quoted.text || '',
-          mimetype: match.quoted.mimetype || "video/mp4"
-        };
-        break;
-      case "audioMessage":
-        messageContent = {
-          audio: buffer,
-          mimetype: "audio/mp4",
-          ptt: match.quoted.ptt || false
-        };
-        break;
-      default:
-        return await client.sendMessage(from, {
-          text: "❌ Only image, video, and audio messages are supported"
-        }, { quoted: message });
+    if (!imgMsg && !vidMsg && !audMsg) {
+      return await client.sendMessage(from, {
+        text: "❌ Only image, video, and audio messages are supported"
+      }, { quoted: message });
     }
 
-    // Forward to user's DM
-    await client.sendMessage(message.sender, messageContent, options);
+    const mediaType = imgMsg ? "image" : vidMsg ? "video" : "audio";
+    const mediaObj = imgMsg || vidMsg || audMsg;
+    const buffer = await downloadToBuffer(mediaObj, mediaType);
+
+    let messageContent = {};
+    if (mediaType === "image") {
+      messageContent = {
+        image: buffer,
+        caption: mediaObj.caption || "",
+        mimetype: mediaObj.mimetype || "image/jpeg"
+      };
+    } else if (mediaType === "video") {
+      messageContent = {
+        video: buffer,
+        caption: mediaObj.caption || "",
+        mimetype: mediaObj.mimetype || "video/mp4"
+      };
+    } else {
+      messageContent = {
+        audio: buffer,
+        mimetype: mediaObj.mimetype || "audio/mp4",
+        ptt: Boolean(mediaObj.ptt)
+      };
+    }
+
+    await client.sendMessage(match.sender, messageContent, { quoted: message });
   } catch (error) {
-    console.error("vv Error:", error);
+    console.error("vv2 Error:", error);
     await client.sendMessage(from, {
       text: "❌ Error fetching vv message:\n" + error.message
     }, { quoted: message });
