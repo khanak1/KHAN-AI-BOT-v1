@@ -1,58 +1,44 @@
-const fetch = require("node-fetch");
-const {
-  cmd
-} = require("../command");
+const { cmd } = require("../command");
+const { downloadTiktok } = require("../lib/media-dl");
+
 cmd({
-  'pattern': "tiktok2",
-  'alias': ["tt2", "tiktokdl2", "ttdown2", "tiktokvid2", "ttdl"],
-  'desc': "Download videos or images from TikTok.",
-  'react': '✅',
-  'category': 'tools',
-  'filename': __filename
-}, async (_0x5361f3, _0x2bb796, _0x4262dc, {
-  from: _0xd8ba49,
-  args: _0x5a77fe,
-  reply: _0x2303a0
-}) => {
+  pattern: "tiktok2",
+  alias: ["tt2", "tiktokdl2", "ttdown2", "tiktokvid2"],
+  desc: "Download videos or images from TikTok.",
+  react: "✅",
+  category: "tools",
+  filename: __filename
+}, async (conn, mek, m, { from, args, reply }) => {
   try {
-    const _0x432f6b = _0x5a77fe[0x0];
-    if (!_0x432f6b || !_0x432f6b.startsWith("http")) {
-      return _0x2303a0("Please provide a valid TikTok link.\n\n*Usage Example:*\n\n.tt2 <TikTok video URL>");
+    const url = args[0];
+    if (!url || !url.startsWith("http")) {
+      return reply("Please provide a valid TikTok link.\n\n*Usage Example:*\n\n.tt2 <TikTok video URL>");
     }
-    const _0x4eed81 = await fetch('https://api.yanzbotz.live/api/downloader/tiktok?url=' + encodeURIComponent(_0x432f6b) + '&apiKey=yanzdev');
-    const _0x233679 = await _0x4eed81.json();
-    if (!_0x233679 || !_0x233679.result) {
-      return _0x2303a0("Sorry, I couldn't fetch the TikTok content. Please check the link and try again.");
-    }
-    const _0x5796a2 = _0x233679.result;
-    const _0x48590b = "*ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭* ⊷\n┃๏ *TIKTOK DOWNLOADER*\n···๏\n⊷\n*Post Details* ⊷\n*Type:* " + (_0x5796a2.type || "N/A") + "\n*Name:* " + (_0x5796a2.name || "N/A") + "\n*Username:* " + (_0x5796a2.username || 'N/A') + "\n*Views:* " + (_0x5796a2.views || 0x0) + "\n*Likes:* " + (_0x5796a2.likes || 0x0) + "\n*Comments:* " + (_0x5796a2.comments || 0x0) + "\n*Favorites:* " + (_0x5796a2.favorite || 0x0) + "\n┇๏ *Shares:* " + (_0x5796a2.shares || 0x0) + "    \n┇๏ *Description:* " + (_0x5796a2.description || "N/A") + "    \n╰━━━━━━━━━━━━──┈⊷\n> ©ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭";
-    if (_0x5796a2.type === 'video') {
-      await _0x5361f3.sendMessage(_0xd8ba49, {
-        'video': {
-          'url': _0x5796a2.video["no-watermark"]
-        },
-        'caption': _0x48590b
-      }, {
-        'quoted': _0x4262dc
-      });
-    } else {
-      if (_0x5796a2.type === "image") {
-        for (const [_0xdd53f2, _0x2eb0c5] of (_0x5796a2.image || []).entries()) {
-          await _0x5361f3.sendMessage(_0xd8ba49, {
-            'image': {
-              'url': _0x2eb0c5
-            },
-            'caption': "*💜 Image:* " + (_0xdd53f2 + 0x1) + "\n\n" + _0x48590b
-          }, {
-            'quoted': _0x4262dc
-          });
-        }
-      } else {
-        return _0x2303a0("Sorry, I couldn't process this type of TikTok content.");
+
+    const res = await downloadTiktok(url);
+    const caption = `🎵 *TikTok Downloader* 🎵\n\n` +
+      `👤 *User:* ${res.author}${res.username ? ` (@${res.username})` : ''}\n` +
+      `📖 *Title:* ${res.title}\n` +
+      `👍 *Likes:* ${res.likes} | 💬 *Comments:* ${res.comments} | 🔁 *Shares:* ${res.shares}\n\n` +
+      `> © ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭`;
+
+    if (res.images && res.images.length > 0 && !res.video && !res.buffer) {
+      for (const [i, imgUrl] of res.images.slice(0, 10).entries()) {
+        await conn.sendMessage(from, {
+          image: { url: imgUrl },
+          caption: `*💜 Image:* ${i + 1}\n\n${caption}`
+        }, { quoted: mek });
       }
+      return;
     }
-  } catch (_0x56bda5) {
-    console.error("ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 Error in TikTok command:", _0x56bda5);
-    _0x2303a0("ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 An error occurred while processing your request. Please try again later.");
+
+    const mediaSource = res.buffer ? res.buffer : { url: res.video };
+    await conn.sendMessage(from, {
+      video: mediaSource,
+      caption
+    }, { quoted: mek });
+  } catch (err) {
+    console.error("ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 Error in TikTok2 command:", err.message);
+    reply(`❌ TikTok download failed: ${err.message}`);
   }
 });

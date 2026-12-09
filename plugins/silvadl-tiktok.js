@@ -12,7 +12,7 @@ cmd({
 async (conn, mek, m, { from, q, reply }) => {
     try {
         if (!q) return reply("Please provide a TikTok video link.");
-        if (!q.includes("tiktok.com")) return reply("Invalid TikTok link.");
+        if (!/tiktok\.com|vt\.tiktok\.com|vm\.tiktok\.com/i.test(q)) return reply("Invalid TikTok link.");
 
         reply("⏳ Downloading TikTok video, please wait...");
 
@@ -23,8 +23,19 @@ async (conn, mek, m, { from, q, reply }) => {
                         `👍 *Likes:* ${res.likes} | 💬 *Comments:* ${res.comments} | 🔁 *Shares:* ${res.shares}\n\n` +
                         `> *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*`;
 
+        if (res.images && res.images.length > 0 && !res.video && !res.buffer) {
+            for (const [i, imgUrl] of res.images.slice(0, 10).entries()) {
+                await conn.sendMessage(from, {
+                    image: { url: imgUrl },
+                    caption: i === 0 ? caption : ''
+                }, { quoted: mek });
+            }
+            return;
+        }
+
+        const mediaSource = res.buffer ? res.buffer : { url: res.video };
         await conn.sendMessage(from, {
-            video: { url: res.video },
+            video: mediaSource,
             caption
         }, { quoted: mek });
 
