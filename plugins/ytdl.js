@@ -1,11 +1,5 @@
 const { cmd } = require('../command');
-const yts = require('yt-search');
-const { downloadYoutube, extractYoutubeId } = require('../lib/media-dl');
-
-function normalizeYoutubeQuery(input) {
-    const id = extractYoutubeId(input);
-    return id ? `https://www.youtube.com/watch?v=${id}` : input;
-}
+const { downloadYoutube, searchYoutube } = require('../lib/media-dl');
 
 cmd({
     pattern: "yt",
@@ -20,16 +14,12 @@ cmd({
 
         await conn.sendMessage(from, { react: { text: '⏳', key: mek.key } });
 
-        const query = normalizeYoutubeQuery(q.trim());
-        const search = await yts(query);
-        const video = search.videos?.[0];
+        const video = await searchYoutube(q);
         if (!video) return reply("❌ No matching YouTube video found.");
 
         const infoMsg = `╭━━━〔 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 YOUTUBE* 〕━━━┈⊷
 ┃ 🎬 *Title:* ${video.title}
-┃ ⏱ *Duration:* ${video.timestamp}
-┃ 👀 *Views:* ${video.views}
-┃ 🔗 *Link:* ${video.url}
+${video.timestamp ? `┃ ⏱ *Duration:* ${video.timestamp}\n` : ''}${video.views ? `┃ 👀 *Views:* ${video.views}\n` : ''}┃ 🔗 *Link:* ${video.url}
 ╰━━━━━━━━━━━━━━━━━━┈⊷
 ⬇️ _Downloading video, please wait..._`;
         await conn.sendMessage(from, { image: { url: video.thumbnail }, caption: infoMsg }, { quoted: mek });
@@ -63,9 +53,7 @@ cmd({
 
         await conn.sendMessage(from, { react: { text: '⏳', key: mek.key } });
 
-        const query = normalizeYoutubeQuery(q.trim());
-        const search = await yts(query);
-        const video = search.videos?.[0];
+        const video = await searchYoutube(q);
         if (!video) return reply("❌ No matching YouTube track found.");
 
         const dl = await downloadYoutube(video.url, 'mp3');

@@ -1,6 +1,5 @@
 const { cmd } = require('../command');
-const yts = require('yt-search');
-const { downloadYoutube } = require('../lib/media-dl');
+const { downloadYoutube, searchYoutube } = require('../lib/media-dl');
 
 cmd({
     pattern: "play3",
@@ -15,8 +14,7 @@ async (conn, mek, m, { from, q, reply }) => {
     try {
         if (!q) return await reply("Please give me Yt url or Name");
 
-        const search = await yts(q);
-        const video = search.videos?.[0];
+        const video = await searchYoutube(q);
         if (!video) return reply("Results not found!");
 
         const dl = await downloadYoutube(video.url, 'mp3');
@@ -28,17 +26,17 @@ async (conn, mek, m, { from, q, reply }) => {
 ┃▸┃๏ *MUSIC DOWNLOADER*
 ╭━━❐━⪼
 ┇๏ *Title* -  ${video.title}
-┇๏ *Duration* - ${video.timestamp}
-┇๏ *Views* -  ${video.views}
-┇๏ *Author* -  ${video.author?.name || 'YouTube'}
+${video.timestamp ? `┇๏ *Duration* - ${video.timestamp}\n` : ''}${video.views ? `┇๏ *Views* -  ${video.views}\n` : ''}┇๏ *Author* -  ${video.author || 'YouTube'}
 ┇๏ *Link* -  ${video.url}
 ╰━━❑━⪼
 > *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 ♡*`;
 
-        await conn.sendMessage(from, {
-            image: { url: video.thumbnail || video.image || '' },
-            caption: ytmsg
-        }, { quoted: mek });
+        if (video.thumbnail) {
+            await conn.sendMessage(from, {
+                image: { url: video.thumbnail },
+                caption: ytmsg
+            }, { quoted: mek });
+        }
 
         await conn.sendMessage(from, {
             audio: mediaSource,

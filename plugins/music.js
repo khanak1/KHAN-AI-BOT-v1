@@ -1,6 +1,5 @@
-const ytSearch = require("yt-search");
 const { cmd } = require("../command");
-const { downloadYoutube } = require("../lib/media-dl");
+const { downloadYoutube, searchYoutube } = require("../lib/media-dl");
 
 cmd({
   pattern: "audio3",
@@ -17,8 +16,7 @@ cmd({
   reply("🎶 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 is processing your request...*\n🔍 Searching and downloading your track...");
 
   try {
-    const search = await ytSearch(q);
-    const video = search.videos?.[0];
+    const video = await searchYoutube(q);
     if (!video) return reply("❌ *No matching songs found.* Try another title.");
 
     const dl = await downloadYoutube(video.url, "mp3");
@@ -26,12 +24,13 @@ cmd({
     const mime = dl.mimetype || "audio/mpeg";
     const ext = mime.includes("mp4") ? "m4a" : "mp3";
     const songTitle = dl.title || video.title || "Song";
-    const artistName = dl.author || video.author?.name || "YouTube";
+    const artistName = dl.author || video.author || "YouTube";
     const thumbnail = video.thumbnail;
 
-    await client.sendMessage(from, {
-      image: { url: thumbnail },
-      caption: `
+    if (thumbnail) {
+      await client.sendMessage(from, {
+        image: { url: thumbnail },
+        caption: `
 🎧 *Now Playing:*
 ╭─────⊷
 │ 🎶 *Title:* ${songTitle}
@@ -39,8 +38,9 @@ cmd({
 │ 🔗 *Source:* YouTube
 ╰─────⊷
 🪄 _Delivered by ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭_ ✨
-      `.trim()
-    }, { quoted: message });
+        `.trim()
+      }, { quoted: message });
+    }
 
     await client.sendMessage(from, {
       audio: mediaSource,

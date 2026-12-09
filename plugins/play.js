@@ -1,6 +1,5 @@
 const { cmd } = require('../command');
-const yts = require('yt-search');
-const { downloadYoutube } = require('../lib/media-dl');
+const { downloadYoutube, searchYoutube } = require('../lib/media-dl');
 
 cmd({
     pattern: "play2",
@@ -13,16 +12,13 @@ cmd({
 async (conn, mek, m, { from, q, reply }) => {
     try {
         if (!q) return reply("*Please provide a link or a name 🔎...*");
-        const search = await yts(q);
-        const data = search.videos?.[0];
+        const data = await searchYoutube(q);
         if (!data) return reply("❌ No matching results found.");
 
         const desc = `╭━━━〔 *⎈ ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 ⎈* 〕━━━┈⊷
 ┃▸┃๏ *MUSIC DOWNLOADER*
 ┃▸ *Title:* ${data.title}
-┃▸ *Duration:* ${data.timestamp}
-┃▸ *Views:* ${data.views}
-┃▸ *Link:* ${data.url}
+${data.timestamp ? `┃▸ *Duration:* ${data.timestamp}\n` : ''}${data.views ? `┃▸ *Views:* ${data.views}\n` : ''}┃▸ *Link:* ${data.url}
 ╰━━━━━━━━━━━━━━━⪼
 > *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*`;
         await conn.sendMessage(from, { image: { url: data.thumbnail }, caption: desc }, { quoted: mek });
@@ -50,16 +46,13 @@ cmd({
 async (conn, mek, m, { from, q, reply }) => {
     try {
         if (!q) return reply("*Please provide a link or a name 🔎...*");
-        const search = await yts(q);
-        const data = search.videos?.[0];
+        const data = await searchYoutube(q);
         if (!data) return reply("❌ No matching results found.");
 
         const des = `╭━━━〔 *⎈ ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 ⎈* 〕━━━┈⊷
 ┃▸┃๏ *VIDEO DOWNLOADER*
 ┃▸ *Title:* ${data.title}
-┃▸ *Duration:* ${data.timestamp}
-┃▸ *Views:* ${data.views}
-┃▸ *Link:* ${data.url}
+${data.timestamp ? `┃▸ *Duration:* ${data.timestamp}\n` : ''}${data.views ? `┃▸ *Views:* ${data.views}\n` : ''}┃▸ *Link:* ${data.url}
 ╰━━━━━━━━━━━━━━━⪼
 > *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*`;
         await conn.sendMessage(from, { image: { url: data.thumbnail }, caption: des }, { quoted: mek });
