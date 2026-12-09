@@ -1,5 +1,5 @@
 const { cmd } = require('../command');
-const axios = require('axios');
+const { downloadTiktok } = require('../lib/media-dl');
 
 cmd({
     pattern: "tiktok",
@@ -9,34 +9,27 @@ cmd({
     react: "💥",
     filename: __filename
 },
-async (conn, mek, m, { from, args, q, reply }) => {
+async (conn, mek, m, { from, q, reply }) => {
     try {
         if (!q) return reply("Please provide a TikTok video link.");
         if (!q.includes("tiktok.com")) return reply("Invalid TikTok link.");
 
-        reply("Downloading video, please wait...");
+        reply("⏳ Downloading TikTok video, please wait...");
 
-        const apiUrl = `https://silva-api.vercel.app/download/tiktokdl?url=${q}`;
-        const { data } = await axios.get(apiUrl);
-
-        if (!data.status || !data.data) return reply("Failed to fetch TikTok video.");
-
-        const { title, like, comment, share, author, meta } = data.data;
-        const videoUrl = meta.media.find(v => v.type === "video").org;
-
+        const res = await downloadTiktok(q.trim());
         const caption = `🎵 *TikTok Video* 🎵\n\n` +
-                        `👤 *User:* ${author.nickname} (@${author.username})\n` +
-                        `📖 *Title:* ${title}\n` +
-                        `👍 *Likes:* ${like}\n💬 *Comments:* ${comment}\n🔁 *Shares:* ${share}`;
+                        `👤 *User:* ${res.author}${res.username ? ` (@${res.username})` : ''}\n` +
+                        `📖 *Title:* ${res.title}\n` +
+                        `👍 *Likes:* ${res.likes} | 💬 *Comments:* ${res.comments} | 🔁 *Shares:* ${res.shares}\n\n` +
+                        `> *© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭*`;
 
         await conn.sendMessage(from, {
-            video: { url: videoUrl },
-            caption: caption,
-            contextInfo: { mentionedJid: [m.sender] }
+            video: { url: res.video },
+            caption
         }, { quoted: mek });
 
     } catch (e) {
-        console.error("Error in TikTok downloader command:", e);
-        reply(`An error occurred: ${e.message}`);
+        console.error("Error in TikTok downloader command:", e.message);
+        reply(`❌ TikTok download failed: ${e.message}`);
     }
 });

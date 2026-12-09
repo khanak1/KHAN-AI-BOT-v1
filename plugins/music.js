@@ -1,11 +1,11 @@
-const axios = require("axios");
 const ytSearch = require("yt-search");
 const { cmd } = require("../command");
+const { downloadYoutube } = require("../lib/media-dl");
 
 cmd({
   pattern: "audio3",
   alias: ["spotify", "ytmusic", "play", "song"],
-  react: "🫟",
+  react: "🎶",
   desc: "Download and send MP3 audio from YouTube or Spotify",
   category: "media",
   filename: __filename
@@ -21,33 +21,12 @@ cmd({
     const video = search.videos?.[0];
     if (!video) return reply("❌ *No matching songs found.* Try another title.");
 
-    const link = video.url;
-    const apis = [
-      `https://apis.davidcyriltech.my.id/youtube/mp3?url=${link}`,
-      `https://api.ryzendesu.vip/api/downloader/ytmp3?url=${link}`
-    ];
+    const dl = await downloadYoutube(video.url, "mp3");
+    const audioUrl = dl.url;
+    const songTitle = dl.title || video.title || "Song";
+    const artistName = dl.author || video.author?.name || "YouTube";
+    const thumbnail = video.thumbnail;
 
-    let audioUrl, songTitle, artistName, thumbnail;
-
-    for (const api of apis) {
-      try {
-        const { data } = await axios.get(api);
-        if (data.status === 200 || data.success) {
-          audioUrl = data.result?.downloadUrl || data.url;
-          songTitle = data.result?.title || video.title;
-          artistName = data.result?.author || video.author.name;
-          thumbnail = data.result?.image || video.thumbnail;
-          break;
-        }
-      } catch (e) {
-        console.warn(`⚠️ Failed API: ${api}\n${e.message}`);
-        continue;
-      }
-    }
-
-    if (!audioUrl) return reply("⚠️ *All available servers failed to fetch your song.* Please try again later.");
-
-    // Send song preview card
     await client.sendMessage(from, {
       image: { url: thumbnail },
       caption: `
@@ -58,38 +37,23 @@ cmd({
 │ 🔗 *Source:* YouTube
 ╰─────⊷
 🪄 _Delivered by ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭_ ✨
-      `.trim(),
-      contextInfo: {
-        forwardingScore: 999,
-        isForwarded: true,
-        forwardedNewsletterMessageInfo: {
-          newsletterJid: require('../config').CHANNEL_JID,
-          newsletterName: require('../config').CHANNEL_NAME,
-          serverMessageId: 144
-        }
-      }
-    });
+      `.trim()
+    }, { quoted: message });
 
-    reply("📤 *Uploading high-quality MP3...*");
-
-    // Send audio stream
     await client.sendMessage(from, {
       audio: { url: audioUrl },
-      mimetype: "audio/mp4",
+      mimetype: "audio/mpeg",
       ptt: false
-    });
+    }, { quoted: message });
 
-    // Send downloadable MP3 as a file
     await client.sendMessage(from, {
       document: { url: audioUrl },
-      mimetype: "audio/mp3",
-      fileName: `${songTitle.replace(/[^a-zA-Z0-9 ]/g, "")}.mp3`
-    });
-
-    reply("✅ *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 just sent your requested song!* 🎶 Enjoy the vibes!");
+      mimetype: "audio/mpeg",
+      fileName: `${songTitle.replace(/[^a-zA-Z0-9 ]/g, "").trim() || "audio"}.mp3`
+    }, { quoted: message });
 
   } catch (error) {
     console.error("❌ Audio Fetch Error:", error.message);
-    reply(`🚫 *Oops!* Something went wrong.\n\n🛠 ${error.message}`);
+    reply(`⚠️ *All available servers failed to fetch your song.* Please try again later.\n\n🛠 ${error.message}`);
   }
 });
