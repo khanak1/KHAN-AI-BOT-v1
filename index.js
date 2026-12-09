@@ -1182,6 +1182,30 @@ async function connectToWA() {
                     }
                 }
 
+                //========== CACHE VIEW-ONCE MEDIA BY ID (for .vv / .vv2 replies) ==========
+                global.__viewOnceCache = global.__viewOnceCache || new Map();
+                try {
+                    let _vvRaw = mek.message;
+                    if (_vvRaw?.ephemeralMessage?.message) _vvRaw = _vvRaw.ephemeralMessage.message;
+                    let _vvCached =
+                        _vvRaw?.viewOnceMessage?.message ||
+                        _vvRaw?.viewOnceMessageV2?.message ||
+                        _vvRaw?.viewOnceMessageV2Extension?.message ||
+                        null;
+                    if (!_vvCached) {
+                        if (_vvRaw?.imageMessage?.viewOnce) _vvCached = { imageMessage: _vvRaw.imageMessage };
+                        else if (_vvRaw?.videoMessage?.viewOnce) _vvCached = { videoMessage: _vvRaw.videoMessage };
+                        else if (_vvRaw?.audioMessage?.viewOnce) _vvCached = { audioMessage: _vvRaw.audioMessage };
+                    }
+                    if (_vvCached && mek.key?.id) {
+                        global.__viewOnceCache.set(mek.key.id, { vvInner: _vvCached, ts: Date.now() });
+                        if (global.__viewOnceCache.size > 200) {
+                            const oldestKey = global.__viewOnceCache.keys().next().value;
+                            global.__viewOnceCache.delete(oldestKey);
+                        }
+                    }
+                } catch (_) {}
+
                 //========== AUTO ANTI VIEW-ONCE ==========
                 if (config.ANTI_VV === "true" && !mek.key.fromMe) {
                     try {
