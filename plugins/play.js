@@ -28,8 +28,12 @@ async (conn, mek, m, { from, q, reply }) => {
         await conn.sendMessage(from, { image: { url: data.thumbnail }, caption: desc }, { quoted: mek });
 
         const dl = await downloadYoutube(data.url, 'mp3');
-        await conn.sendMessage(from, { audio: { url: dl.url }, mimetype: "audio/mpeg" }, { quoted: mek });
-        await conn.sendMessage(from, { document: { url: dl.url }, mimetype: "audio/mpeg", fileName: `${data.title.replace(/[^a-zA-Z0-9 ]/g, '').trim() || 'song'}.mp3`, caption: "© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭" }, { quoted: mek });
+        const mediaSource = dl.buffer ? dl.buffer : { url: dl.url };
+        const mime = dl.mimetype || "audio/mpeg";
+        const ext = mime.includes("mp4") ? "m4a" : "mp3";
+
+        await conn.sendMessage(from, { audio: mediaSource, mimetype: mime }, { quoted: mek });
+        await conn.sendMessage(from, { document: mediaSource, mimetype: mime, fileName: `${data.title.replace(/[^a-zA-Z0-9 ]/g, '').trim() || 'song'}.${ext}`, caption: "© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭" }, { quoted: mek });
     } catch (e) {
         reply(`❌ ${e.message}`);
     }
@@ -61,8 +65,10 @@ async (conn, mek, m, { from, q, reply }) => {
         await conn.sendMessage(from, { image: { url: data.thumbnail }, caption: des }, { quoted: mek });
 
         const dl = await downloadYoutube(data.url, 'mp4');
-        await conn.sendMessage(from, { video: { url: dl.url }, mimetype: "video/mp4" }, { quoted: mek });
-        await conn.sendMessage(from, { document: { url: dl.url }, mimetype: "video/mp4", fileName: `${data.title.replace(/[^a-zA-Z0-9 ]/g, '').trim() || 'video'}.mp4`, caption: "© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭" }, { quoted: mek });
+        const mediaSource = dl.buffer ? dl.buffer : { url: dl.url };
+
+        await conn.sendMessage(from, { video: mediaSource, mimetype: "video/mp4" }, { quoted: mek });
+        await conn.sendMessage(from, { document: mediaSource, mimetype: "video/mp4", fileName: `${data.title.replace(/[^a-zA-Z0-9 ]/g, '').trim() || 'video'}.mp4`, caption: "© ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭" }, { quoted: mek });
     } catch (e) {
         reply(`❌ ${e.message}`);
     }

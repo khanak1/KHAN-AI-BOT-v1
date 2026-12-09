@@ -17,8 +17,9 @@ cmd({
     await conn.sendMessage(from, { react: { text: '⏳', key: m.key } });
 
     const res = await downloadFacebook(q.trim());
+    const videoSource = res.buffer ? res.buffer : { url: res.url };
     await conn.sendMessage(from, {
-      video: { url: res.url },
+      video: videoSource,
       caption: `📥 *Facebook Video Downloaded*\n🎬 ${res.title || ''}\n\n- Powered By ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 💥 ✅`,
     }, { quoted: m });
 

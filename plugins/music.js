@@ -12,9 +12,9 @@ cmd({
 }, async (client, message, details, context) => {
   const { from, q, reply } = context;
 
-  if (!q) return reply("❌ *Which song should I fetch?* Please provide a song name or keywords.");
+  if (!q) return reply("❌ *Which song should I fetch?* Please provide a song name or YouTube link.");
 
-  reply("🎶 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 is processing your request...*\n🔍 Searching for your track...");
+  reply("🎶 *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 is processing your request...*\n🔍 Searching and downloading your track...");
 
   try {
     const search = await ytSearch(q);
@@ -22,7 +22,9 @@ cmd({
     if (!video) return reply("❌ *No matching songs found.* Try another title.");
 
     const dl = await downloadYoutube(video.url, "mp3");
-    const audioUrl = dl.url;
+    const mediaSource = dl.buffer ? dl.buffer : { url: dl.url };
+    const mime = dl.mimetype || "audio/mpeg";
+    const ext = mime.includes("mp4") ? "m4a" : "mp3";
     const songTitle = dl.title || video.title || "Song";
     const artistName = dl.author || video.author?.name || "YouTube";
     const thumbnail = video.thumbnail;
@@ -41,15 +43,15 @@ cmd({
     }, { quoted: message });
 
     await client.sendMessage(from, {
-      audio: { url: audioUrl },
-      mimetype: "audio/mpeg",
+      audio: mediaSource,
+      mimetype: mime,
       ptt: false
     }, { quoted: message });
 
     await client.sendMessage(from, {
-      document: { url: audioUrl },
-      mimetype: "audio/mpeg",
-      fileName: `${songTitle.replace(/[^a-zA-Z0-9 ]/g, "").trim() || "audio"}.mp3`
+      document: mediaSource,
+      mimetype: mime,
+      fileName: `${songTitle.replace(/[^a-zA-Z0-9 ]/g, "").trim() || "audio"}.${ext}`
     }, { quoted: message });
 
   } catch (error) {
