@@ -9,7 +9,7 @@
     "restart": "pm2 restart silva-spark-md"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "latest",
+    "@whiskeysockets/baileys": "^6.7.16",
     "@adiwajshing/keyed-db": "^0.2.4",
     "@dark-yasiya/yt-dl.js": "^1.0.5",
     "@ffmpeg-installer/ffmpeg": "^1.1.0",
@@ -37,9 +37,6 @@
     "wikipedia": "^2.1.2",
     "yt-search": "^2.11.1",
     "api-dylux": "^1.8.5",
-    "@mrnima/tiktok-downloader": "^1.0.0",
-    "@mrnima/facebook-downloader": "^1.0.0",
-    "mrnima-moviedl": "^1.0.0",
     "dotenv": "^16.4.5",
     "moment-timezone": "^0.5.45",
     "sequelize": "^6.37.3",
