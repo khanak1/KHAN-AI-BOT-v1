@@ -2,7 +2,7 @@ const { sendInteractiveButtons } = require('../lib/buttons');
 const config = require('../config');
 const { cmd } = require('../command');
 const { saveSettings } = require('../lib/custom-settings');
-const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
+const { downloadContentFromMessage } = require('../lib/baileys');
 
 const DEFAULT_EMOJIS = '😊,👍,😂,💯,🔥,🙏,🎉,👏,😎,❤️';
 

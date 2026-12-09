@@ -7,7 +7,7 @@ const { execFile } = require('child_process');
 const { promisify } = require('util');
 const execFileAsync = promisify(execFile);
 const { Sticker, StickerTypes } = require('wa-sticker-formatter');
-const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
+const { downloadContentFromMessage } = require('../lib/baileys');
 const config = require('../config');
 const { cmd } = require('../command');
 

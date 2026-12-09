@@ -1,6 +1,6 @@
 const config = require('../config');
 const { cmd } = require('../command');
-const { downloadMediaMessage } = require('@whiskeysockets/baileys');
+const { downloadMediaMessage } = require('../lib/baileys');
 
 cmd({
     pattern: "vv",

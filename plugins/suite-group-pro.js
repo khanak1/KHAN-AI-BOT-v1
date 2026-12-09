@@ -1,6 +1,6 @@
 const config = require('../config');
 const { cmd } = require('../command');
-const { downloadContentFromMessage } = require('@whiskeysockets/baileys');
+const { downloadContentFromMessage } = require('../lib/baileys');
 const {
     readSuite,
     saveSuite,
