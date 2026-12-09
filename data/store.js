@@ -1,4 +1,4 @@
-const { isJidBroadcast, isJidGroup, isJidNewsletter } = require('@whiskeysockets/baileys');
+const { isJidBroadcast, isJidGroup, isJidNewsletter } = require('../lib/baileys');
 const fs = require('fs/promises')
 const path = require('path')
 const { DataTypes } = require('sequelize');
