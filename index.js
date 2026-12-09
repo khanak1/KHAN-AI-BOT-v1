@@ -701,10 +701,10 @@ async function connectToWA() {
 
                 try {
                     let up = `*Hello there ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 User! 👋🏻* \n\n> Welcome to *ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭* WhatsApp Bot by *Afzaal Khan* ⚡\n\n> Follow WhatsApp Channel :- 💜\n${config.CHANNEL_URL}\n\n- *YOUR PREFIX:* = ${prefix}\n- *OWNER:* Afzaal Khan (+923556159234)\n\n> © Powered BY ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 🪽`;
-                    await conn.sendMessage(conn.user.id, {
-                        text: up,
-                        contextInfo: globalContextInfo
-                    });
+                    const selfTarget = normalizeJid(conn.user?.id);
+                    if (selfTarget) {
+                        await conn.sendMessage(selfTarget, { text: up });
+                    }
                 } catch (e) {
                     console.log('Welcome message error:', e.message);
                 }
@@ -948,9 +948,18 @@ async function connectToWA() {
             try {
                 mek = mek.messages[0]
                 if (!mek?.message) return
-                mek.message = (getContentType(mek.message) === 'ephemeralMessage')
-                ? mek.message.ephemeralMessage.message
-                : mek.message;
+                for (let _uw = 0; _uw < 4 && mek.message; _uw++) {
+                    const _t = getContentType(mek.message);
+                    if (_t === 'ephemeralMessage' && mek.message.ephemeralMessage?.message) {
+                        mek.message = mek.message.ephemeralMessage.message;
+                    } else if (_t === 'deviceSentMessage' && mek.message.deviceSentMessage?.message) {
+                        mek.message = mek.message.deviceSentMessage.message;
+                    } else if (_t === 'documentWithCaptionMessage' && mek.message.documentWithCaptionMessage?.message) {
+                        mek.message = mek.message.documentWithCaptionMessage.message;
+                    } else {
+                        break;
+                    }
+                }
 
                 /*
                  * Status messages must exit this handler after their optional
@@ -1248,7 +1257,7 @@ async function connectToWA() {
                     (type === 'videoMessage') && mek.message.videoMessage.caption ? mek.message.videoMessage.caption :
                     extractInteractiveReply(mek.message)
                 ) || ''
-                const isCmd = body.startsWith(prefix)
+                const isCmd = body.trim().startsWith(prefix)
                 const command = isCmd ? body.slice(prefix.length).trim().split(/\s+/).shift().toLowerCase() : ''
                 const args = body.trim().split(/ +/).slice(1)
                 const q = args.join(' ')
@@ -1964,7 +1973,7 @@ async function connectToWA() {
                 if (!isOwner && !isGroup && config.MODE === "groups") return
 
                 const events = require('./command')
-                const cmdName = isCmd ? body.slice(prefix.length).trim().split(/\s+/)[0].toLowerCase() : false;
+                const cmdName = isCmd ? body.trim().slice(prefix.length).trim().split(/\s+/)[0].toLowerCase() : false;
                 if (isCmd) {
                     const cmd = events.commands.find((cmd) => cmd.pattern === (cmdName)) || events.commands.find((cmd) => cmd.alias && cmd.alias.includes(cmdName))
                     if (cmd) {
@@ -1991,6 +2000,7 @@ async function connectToWA() {
                         }
 
                         try {
+                            console.log(`[CMD] .${cmdName} | from=${senderNumber} | chat=${from}`);
                             suiteStore.incrementCommandsRun();
                             await Promise.resolve(cmd.function(conn, mek, m, { from, quoted, body, isCmd, command, args, q, isGroup, sender, senderNumber, botNumber2, botNumber, pushname, isMe, isOwner, groupMetadata, groupName, participants, groupAdmins, isBotAdmins, isAdmins, reply }));
                         } catch (e) {
