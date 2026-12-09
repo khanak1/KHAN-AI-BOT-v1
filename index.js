@@ -1,4 +1,5 @@
 const {
+  loadBaileys,
   default: makeWASocket,
   useMultiFileAuthState,
   DisconnectReason,
@@ -7,20 +8,16 @@ const {
   proto,
   generateWAMessageContent,
   generateWAMessage,
-  AnyMessageContent,
   prepareWAMessageMedia,
   areJidsSameUser,
   downloadContentFromMessage,
-  MessageRetryMap,
   generateForwardMessageContent,
   generateWAMessageFromContent,
-  generateMessageID,
-  makeInMemoryStore,
   jidDecode,
   fetchLatestBaileysVersion,
   Browsers,
   makeCacheableSignalKeyStore
-} = require('@whiskeysockets/baileys')
+} = require('./lib/baileys')
 
 const l = console.log
 const { getBuffer, getGroupAdmins, getRandom, h2k, isUrl, Json, runtime, sleep, fetchJson } = require('./lib/functions')
@@ -175,7 +172,7 @@ function wipeSession(reason) {
             botLogger.log('ERROR',
                 '⚠️ Session has been wiped multiple times. This usually means:\n' +
                 '1. Your @whiskeysockets/baileys version is outdated\n' +
-                '2. Run: npm install @whiskeysockets/baileys@latest\n' +
+                '2. Run: npm install baileys@latest\n' +
                 '3. Or your SESSION_ID is invalid/corrupted\n' +
                 '4. Try generating a new SESSION_ID'
             )
@@ -450,6 +447,7 @@ async function connectToWA() {
     isReconnecting = true;
 
     try {
+        await loadBaileys();
         console.log("Connecting ᴵᴬᴹ ᴛʜᴇ᭄ᴋʜᴀɴ-ᴀɪ 🎭 to WhatsApp ⏳️...");
 
         await loadSession();
@@ -1574,7 +1572,7 @@ async function connectToWA() {
                     copy.key.remoteJid = jid
                     copy.key.fromMe = sameJid(sender, conn.user.id)
 
-                    return proto.WebMessageInfo.fromObject(copy)
+                    return (proto.WebMessageInfo.create || proto.WebMessageInfo.fromObject)(copy)
                 }
 
                 //=====================================================
@@ -1766,7 +1764,7 @@ async function connectToWA() {
                 //=====================================================
                 conn.send5ButImg = async (jid, text = '', footer = '', img, but = [], thumb, options = {}) => {
                     let message = await prepareWAMessageMedia({ image: img, jpegThumbnail: thumb }, { upload: conn.waUploadToServer })
-                    var template = generateWAMessageFromContent(jid, proto.Message.fromObject({
+                    var template = generateWAMessageFromContent(jid, (proto.Message.create || proto.Message.fromObject)({
                         templateMessage: {
                             hydratedTemplate: {
                                 imageMessage: message.imageMessage,
